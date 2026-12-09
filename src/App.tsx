@@ -13,7 +13,6 @@ function Experience() {
   const [stage, setStage] = useState<Stage>('login')
   const { prime } = useMusic()
   const enterStory = useCallback(() => setStage('story'), [])
-  const startGame = useCallback(() => setStage('game'), [])
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -33,7 +32,7 @@ function Experience() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           {stage === 'login' && <LoginPage onUnlock={prime} onEnter={enterStory} />}
-          {stage === 'story' && <StoryStage onStartGame={startGame} />}
+          {stage === 'story' && <StoryStage />}
           {stage === 'game' && <GamePlaceholder />}
         </motion.div>
       </AnimatePresence>
